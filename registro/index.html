@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>window.dataLayer=window.dataLayer||[];window.veloTags=window.veloTags||[];(function(){var done=false;function run(){if(done)return;done=true;
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N3C5QGNV');
+window.veloTags.forEach(function(fn){try{fn()}catch(e){}});window.veloTags={push:function(fn){try{fn()}catch(e){}}};}
+['scroll','pointerdown','keydown','touchstart','mousemove'].forEach(function(e){window.addEventListener(e,run,{once:true,passive:true})});
+window.addEventListener('load',function(){setTimeout(run,3500)});})();</script>
+<!-- End Google Tag Manager -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sumate a la Red Velo | Velo</title>
+<meta name="description" content="Registro en la Red Velo, la comunidad gratuita de Velo para quienes buscan una relación seria. Confidencial y sin costo.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="256x256" href="/img/favicon-dc7083d6.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon-ff0e39e5.png">
+<link rel="preload" href="/fonts/magna.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Magna;src:url(/fonts/magna.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(/fonts/inter-latin.woff2) format("woff2")}
+:root{color-scheme:light;
+  --violeta:#372b4d;--violeta-2:#4a3b66;--crema:#f6f1e7;--crema-2:#efe6d3;--lavanda:#c7bed5;
+  --oro:#a9906f;--tinta:#16162c;--texto:#33313e;--gris:#8b8478;--borde:#e2d0b1;--error:#b3261e;--ok:#2e6b4f;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:90px;scroll-padding-bottom:110px}
+html,body{margin:0;background:var(--crema);color:var(--texto);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.enviando{position:fixed;inset:0;background:rgba(246,241,231,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:30;text-align:center;padding:24px;color:var(--violeta);font-weight:600}
+.enviando svg{width:34px;height:44px;animation:latir 1.2s ease-in-out infinite}
+@keyframes latir{50%{transform:scale(.8);opacity:.6}}
+.btn[disabled]{opacity:.6;cursor:wait}
+header{background:var(--violeta);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+header img{height:30px;display:block}
+header .paso{font-size:12.5px;color:#d9d3e6;letter-spacing:.3px}
+header .der{display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.pasos{background:#fff;border-bottom:1px solid #e7dfcf;padding:10px 20px}
+.pasos ol{list-style:none;margin:0 auto;padding:0;max-width:640px;display:flex;align-items:center;gap:6px}
+.pasos li{flex:1;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#b1a99b;letter-spacing:.2px;white-space:nowrap}
+.pasos li::after{content:'';flex:1;height:1.5px;background:#e7dfcf;border-radius:2px}
+.pasos li:last-child{flex:0}.pasos li:last-child::after{display:none}
+.pasos svg{width:14px;height:18px;flex:0 0 auto}
+.pasos svg path{fill:none;stroke:#cfc6b6;stroke-width:1.6}
+.pasos li.hecho svg path{fill:var(--oro);stroke:var(--oro)}
+.pasos li.hecho::after{background:var(--oro)}
+.pasos li.actual{color:var(--violeta)}
+.pasos li.actual svg path{fill:var(--violeta);stroke:var(--violeta)}
+.pasos li span{display:none}
+.pasos li.actual span{display:inline}
+.hero{position:relative;overflow:hidden;border-radius:22px;background:var(--violeta) url(/img/registro-arcos.jpg) center/cover no-repeat;color:#fff;padding:22px 22px 20px;margin:0 0 24px}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(55,43,77,.35),rgba(55,43,77,.88))}
+.hero>*{position:relative}
+.hero .kicker{color:#d8c3a0}
+.hero h1,.hero h2{color:#fff;margin-bottom:6px}
+.hero em{font-style:normal;color:#e0c393}
+.hero .bajada{color:#ddd6ea;margin:0}
+.hero .star{position:absolute;right:18px;top:16px;width:22px;height:28px}
+.hero .star path{fill:#e0c393}
+.hero.grande{padding:30px 24px 26px;margin-top:4px}
+.hero.grande img{height:34px;display:block;margin-bottom:22px}
+.guardado{font-size:12px;color:#d9d3e6;opacity:0;transition:opacity .3s}
+.guardado.on{opacity:1}
+.foto .tag.alerta{background:#b3261e}
+.dur{display:flex;gap:10px;margin:0 0 20px}
+.dur div{flex:1;background:#fff;border:1.5px solid var(--borde);border-radius:14px;padding:12px 10px;text-align:center;font-size:12.5px;color:#5d5869}
+.dur b{display:block;font-family:Magna,Georgia,serif;font-weight:400;font-size:24px;color:var(--violeta);line-height:1.1}
+main{max-width:640px;margin:0 auto;padding:28px 20px 120px}
+h1,h2{font-family:Magna,Georgia,serif;font-weight:400;color:var(--tinta);letter-spacing:.2px}
+h1{font-size:34px;line-height:1.15;margin:8px 0 14px}
+h2{font-size:28px;line-height:1.2;margin:4px 0 6px}
+.kicker{font-size:11.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--oro)}
+.bajada{color:#5d5869;margin:0 0 22px}
+.campo{margin:0 0 20px}
+label.t{display:block;font-weight:600;color:var(--tinta);font-size:15px;margin-bottom:6px}
+label.t .opc{font-weight:400;color:var(--gris);font-size:13px}
+.ayuda{font-size:13px;color:var(--gris);margin:-2px 0 8px}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],select,textarea{
+  width:100%;font:inherit;color:var(--tinta);background:#fff;border:1.5px solid var(--borde);border-radius:12px;padding:12px 14px;outline:none;transition:border-color .15s, box-shadow .15s;appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--violeta) 50%),linear-gradient(135deg,var(--violeta) 50%,transparent 50%);background-position:calc(100% - 20px) 52%,calc(100% - 15px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--violeta);box-shadow:0 0 0 3px rgba(55,43,77,.12)}
+.err input,.err select,.err textarea{border-color:var(--error)}
+.msg{display:none;color:var(--error);font-size:13px;margin-top:6px}
+.err .msg{display:block}
+.fila{display:grid;gap:10px}
+.f3{grid-template-columns:1fr 1.6fr 1.2fr}
+.f2{grid-template-columns:1fr 1fr}
+.tel{display:grid;grid-template-columns:118px 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-block;padding:10px 15px;border-radius:999px;border:1.5px solid var(--borde);background:#fff;font-size:14.5px;color:var(--tinta);cursor:pointer;transition:all .15s;user-select:none}
+.chip input:checked+span{background:var(--violeta);border-color:var(--violeta);color:#fff}
+.chip input:focus-visible+span{box-shadow:0 0 0 3px rgba(55,43,77,.25)}
+.cards{display:grid;gap:10px}
+.card{position:relative;display:block}
+.card input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.card span{display:block;padding:14px 16px;border-radius:14px;border:1.5px solid var(--borde);background:#fff;color:var(--tinta);cursor:pointer;transition:all .15s}
+.card span small{display:block;color:var(--gris);font-size:13px;margin-top:2px}
+.card input:checked+span{border-color:var(--violeta);background:#f3eff8;box-shadow:inset 0 0 0 1px var(--violeta)}
+.grid-pref{border:1.5px solid var(--borde);border-radius:14px;background:#fff;overflow:hidden}
+.grid-pref .gr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid #efe6d3}
+.grid-pref .gr:first-child{border-top:0}
+.seg{display:flex;border:1.5px solid var(--borde);border-radius:999px;overflow:hidden}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg span{display:block;padding:6px 10px;font-size:12.5px;cursor:pointer;color:var(--texto);white-space:nowrap}
+.seg label+label span{border-left:1px solid var(--borde)}
+.seg input:checked+span{background:var(--violeta);color:#fff}
+.fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.foto,.add{aspect-ratio:3/4;border-radius:14px;overflow:hidden;position:relative}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto button{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(22,22,44,.7);color:#fff;font-size:16px;line-height:28px;cursor:pointer}
+.foto .tag{position:absolute;left:6px;bottom:6px;background:rgba(22,22,44,.7);color:#fff;font-size:11px;padding:2px 7px;border-radius:999px}
+.add{border:1.8px dashed var(--oro);background:#fbf8f2;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--violeta);font-size:13px;text-align:center;cursor:pointer;padding:8px}
+.add b{font-family:Magna,Georgia,serif;font-size:34px;font-weight:400;line-height:1}
+.tips{background:#fff;border:1.5px solid var(--borde);border-radius:14px;padding:12px 14px;font-size:13.5px;color:#5d5869;margin:0 0 14px}
+.tips b{color:var(--tinta)}
+.nota{background:#f3eff8;border-radius:14px;padding:14px 16px;font-size:14px;color:#4d4460;margin:0 0 20px}
+.check{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid var(--borde);border-radius:14px;padding:14px;cursor:pointer;margin-bottom:10px}
+.check input{width:20px;height:20px;accent-color:var(--violeta);margin-top:2px;flex:0 0 auto}
+.check a{color:var(--violeta)}
+.pie{position:fixed;left:0;right:0;bottom:0;background:rgba(246,241,231,.94);backdrop-filter:blur(8px);border-top:1px solid #e7dfcf;padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
+.pie .in{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:14px 22px;cursor:pointer;transition:transform .05s, background .15s}
+.btn:active{transform:scale(.98)}
+.prim{background:var(--violeta);color:#fff;flex:1}
+.prim:hover{background:var(--violeta-2)}
+.sec{background:transparent;color:var(--violeta);border:1.5px solid var(--lavanda)}
+.hidden{display:none!important}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--tinta);color:#fff;font-size:14px;padding:10px 16px;border-radius:12px;max-width:min(92vw,520px);box-shadow:0 6px 24px rgba(0,0,0,.18);z-index:20;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.paso-sec{animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bienv{text-align:left}
+.bienv ul{padding-left:18px;margin:6px 0 22px;color:#4d4460}
+.bienv li{margin:4px 0}
+.estrella{display:inline-block;width:14px;height:18px;vertical-align:-2px;margin-right:6px}
+.codigo{display:flex;gap:8px;justify-content:space-between}
+.codigo input{text-align:center;font-size:22px;font-weight:700;padding:12px 0}
+.resumen{background:#fff;border:1.5px solid var(--borde);border-radius:14px;padding:4px 16px;font-size:14px}
+.resumen .r{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #efe6d3}
+.resumen .r:first-child{border-top:0}
+.resumen .r span:first-child{color:var(--gris)}
+.resumen .r span:last-child{text-align:right;color:var(--tinta)}
+.link{background:none;border:0;color:var(--violeta);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:0}
+pre.json{background:#16162c;color:#e7e1f2;border-radius:12px;padding:14px;font-size:11.5px;overflow:auto;max-height:340px}
+.fin{text-align:center;padding-top:30px}
+.fin svg{width:46px;height:58px}
+@media (max-width:420px){h1{font-size:30px}h2{font-size:25px}.f3{grid-template-columns:1fr 1.5fr 1.2fr}.seg span{padding:6px 7px;font-size:12px}}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N3C5QGNV"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header>
+  <a href="/" aria-label="Volver a Velo"><img src="/img/logo-velo-sm.png" alt="Velo" width="70" height="30"></a>
+  <div class="der"><span class="paso" id="lblPaso"></span><span class="guardado" id="guardado">Avance guardado</span></div>
+</header>
+<nav class="pasos hidden" id="pasos" aria-label="Progreso"><ol></ol></nav>
+
+<main id="app">
+
+<!-- 0 · Bienvenida -->
+<section class="paso-sec bienv" data-paso="0">
+  <div class="hero grande">
+    <svg class="star" viewBox="0 0 20 26"><path d="M10 0 C10.7 8.6 12.6 11.9 20 13 C12.6 14.1 10.7 17.4 10 26 C9.3 17.4 7.4 14.1 0 13 C7.4 11.9 9.3 8.6 10 0Z"/></svg>
+    <img src="/img/logo-velo-sm.png" alt="Velo" width="80" height="34">
+    <div class="kicker">La Red Velo</div>
+    <h1>Sumate a la <em>Red Velo</em></h1>
+    <p class="bajada">La comunidad gratuita de Velo para quienes buscan una relación seria. Si tu perfil encaja con lo que busca alguno de nuestros clientes, te escribimos y vos decidís si querés conocerle.</p>
+  </div>
+  <div class="dur"><div><b>8'</b>para completarlo</div><div><b>5</b>secciones cortas</div><div><b>100%</b>confidencial</div></div>
+  <ul>
+    <li>Sumarte no tiene costo ni compromiso. No hacemos una búsqueda activa para vos ni prometemos tiempos.</li>
+    <li>Tu avance se guarda solo en este dispositivo: si lo dejás a medias, lo retomás donde quedaste.</li>
+    <li>Tu perfil es confidencial y nunca se publica.</li>
+  </ul>
+  <div class="nota">Vas a necesitar tu mail, tu WhatsApp y hasta 5 fotos tuyas.</div>
+</section>
+
+<!-- 1 · Quién sos -->
+<section class="paso-sec hidden" data-paso="1">
+  <div class="kicker">Sección 1 · Quién sos</div>
+  <h2>Lo básico para <em>conocerte</em></h2>
+  <p class="bajada">Y para poder contactarte.</p>
+  <div class="campo" data-req><label class="t" for="nombre">Nombre y apellido</label>
+    <input type="text" id="nombre" name="nombre" autocomplete="name"><div class="msg">Contanos tu nombre y apellido.</div></div>
+  <div class="campo" data-req data-v="email"><label class="t" for="email">Mail</label>
+    <input type="email" id="email" name="email" autocomplete="email" inputmode="email"><div class="msg">Revisá el mail, parece que tiene un error.</div></div>
+  <div class="campo" data-req data-v="tel"><label class="t" for="tel">WhatsApp</label>
+    <div class="tel">
+      <select id="telPais" name="telPais" aria-label="Código de país">
+        <option value="+54 9">🇦🇷 +54</option><option value="+598">🇺🇾 +598</option><option value="+56">🇨🇱 +56</option><option value="+595">🇵🇾 +595</option><option value="+51">🇵🇪 +51</option><option value="+52">🇲🇽 +52</option><option value="+57">🇨🇴 +57</option><option value="+55">🇧🇷 +55</option><option value="+34">🇪🇸 +34</option><option value="+1">🇺🇸 +1</option><option value="otro">Otro</option>
+      </select>
+      <input type="tel" id="tel" name="tel" inputmode="tel" autocomplete="tel-national" placeholder="11 1234 5678">
+    </div>
+    <div class="ayuda" style="margin-top:6px" id="telAyuda">Código de área y número, sin el 0 ni el 15.</div>
+    <div class="msg">Revisá el número: código de área y número, sin el 0 ni el 15.</div></div>
+  <div class="campo" data-req data-v="nac"><label class="t">Fecha de nacimiento</label>
+    <div class="fila f3">
+      <select id="nacDia" name="nacDia" aria-label="Día"><option value="">Día</option></select>
+      <select id="nacMes" name="nacMes" aria-label="Mes"><option value="">Mes</option></select>
+      <select id="nacAnio" name="nacAnio" aria-label="Año"><option value="">Año</option></select>
+    </div><div class="msg" id="nacMsg">Elegí día, mes y año.</div></div>
+  <div class="campo" data-req><label class="t">Género</label>
+    <div class="chips" data-name="genero"></div><div class="msg">Elegí una opción.</div></div>
+  <div class="campo" data-req data-v="altura"><label class="t" for="altura">Altura</label>
+    <div class="ayuda">En metros, por ejemplo 1,72.</div>
+    <input type="text" id="altura" name="altura" inputmode="decimal" placeholder="1,72"><div class="msg">Escribila en metros, por ejemplo 1,72.</div></div>
+</section>
+
+<!-- 2 · Más de vos -->
+<section class="paso-sec hidden" data-paso="2">
+  <div class="kicker">Sección 1 · Quién sos</div>
+  <h2>Un poco más <em>de vos</em></h2>
+  <p class="bajada">Esto nos ayuda a presentarte bien.</p>
+  <div class="campo" data-req><label class="t">A quién te gustaría conocer</label>
+    <div class="chips" data-name="busca"></div><div class="msg">Elegí una opción.</div></div>
+  <div class="campo" data-req><label class="t">Máximo nivel de estudios</label>
+    <div class="ayuda">El último que completaste.</div>
+    <div class="chips" data-name="formacion"></div><div class="msg">Elegí una opción.</div></div>
+  <div class="campo" data-req><label class="t" for="profesion">Profesión o cargo actual</label>
+    <input type="text" id="profesion" name="profesion"><div class="msg">Contanos a qué te dedicás.</div></div>
+  <div class="campo"><label class="t" for="empresa">Empresa <span class="opc">(si estás trabajando)</span></label>
+    <input type="text" id="empresa" name="empresa"></div>
+  <div class="campo" data-req><label class="t">Religión</label>
+    <div class="chips" data-name="religion"></div><div class="msg">Elegí una opción.</div></div>
+  <div class="campo"><label class="t">Qué tan importante es para vos compartir la religión <span class="opc">(opcional)</span></label>
+    <div class="chips" data-name="religionImp"></div></div>
+  <div class="campo" data-v="linkedin"><label class="t" for="linkedin">LinkedIn <span class="opc">(opcional)</span></label>
+    <input type="url" id="linkedin" name="linkedin" placeholder="linkedin.com/in/tu-nombre" inputmode="url"><div class="msg">Pegá el link de tu perfil de LinkedIn, o dejalo en blanco.</div></div>
+  <div class="campo"><label class="t" for="instagram">Instagram <span class="opc">(opcional)</span></label>
+    <input type="text" id="instagram" name="instagram" placeholder="@tuusuario"></div>
+  <div class="campo"><label class="t" for="hobbies">Hobbies y pasiones <span class="opc">(opcional)</span></label>
+    <textarea id="hobbies" name="hobbies"></textarea></div>
+  <div class="campo"><label class="t" for="clubes">Clubes, instituciones u organizaciones profesionales <span class="opc">(opcional)</span></label>
+    <input type="text" id="clubes" name="clubes"></div>
+  <div class="campo" data-req><label class="t" for="describen">Cómo te describirían tus amigos</label>
+    <textarea id="describen" name="describen"></textarea><div class="msg">Contanos un poco, aunque sea en una línea.</div></div>
+</section>
+
+<!-- 3 · Dónde vivís -->
+<section class="paso-sec hidden" data-paso="3">
+  <div class="kicker">Sección 1 · Quién sos</div>
+  <h2>Dónde <em>vivís</em></h2>
+  <p class="bajada">Para presentarte a personas que puedas ver seguido.</p>
+  <div class="campo" data-req><label class="t" for="pais">País</label>
+    <select id="pais" name="pais"><option value="">Elegí tu país</option></select><div class="msg">Elegí tu país.</div></div>
+  <div class="campo hidden" id="campoCiudadLista" data-req data-cond="ciudadLista"><label class="t" for="ciudad">Ciudad</label>
+    <div class="ayuda">Si tu ciudad no está, elegí la más cercana. Si ninguna te queda cerca, elegí "Otra".</div>
+    <select id="ciudad" name="ciudad"></select><div class="msg">Elegí tu ciudad.</div></div>
+  <div class="campo hidden" id="campoCiudadLibre" data-req data-cond="ciudadLibre" data-v="ciudadLibre"><label class="t" for="ciudadLibre">Ciudad</label>
+    <div class="ayuda">Solo el nombre de la ciudad, por ejemplo Santiago, Lima o Madrid.</div>
+    <input type="text" id="ciudadLibre" name="ciudadLibre"><div class="msg">Escribí solo el nombre de la ciudad, sin números.</div></div>
+</section>
+
+<!-- 4 · Fotos -->
+<section class="paso-sec hidden" data-paso="4">
+  <div class="kicker">Sección 1 · Quién sos</div>
+  <h2>Tus <em>fotos</em></h2>
+  <p class="bajada">Hasta 5. Solo las ve el equipo de Velo.</p>
+  <div class="tips"><b>Lo ideal:</b> un primer plano con tu cara, una de cuerpo entero y una al aire libre. Suma mucho si son de los últimos 12 meses, sin anteojos de sol y sin filtros ni inteligencia artificial.</div>
+  <div class="campo" data-req data-v="fotos">
+    <div class="fotos" id="fotos"></div>
+    <input type="file" id="fotoInput" accept="image/*,.heic,.heif" multiple class="hidden">
+    <input type="text" name="web_hp" id="web_hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="msg">Subí al menos una foto.</div>
+    <div class="ayuda" style="margin-top:10px">Antes de subirlas, las achicamos y les sacamos los datos ocultos (como la ubicación GPS). Formatos: JPG, PNG o HEIC del iPhone.</div>
+  </div>
+</section>
+
+<!-- 5 · Tu momento -->
+<section class="paso-sec hidden" data-paso="5">
+  <div class="kicker">Sección 2 · Tu momento</div>
+  <h2>Desde dónde <em>partís</em></h2>
+  <p class="bajada">Para entender tu momento de vida.</p>
+  <div class="campo" data-req><label class="t">Estado civil</label><div class="chips" data-name="estadoCivil"></div><div class="msg">Elegí una opción.</div></div>
+  <div class="campo" data-req><label class="t">Tenés hijos?</label><div class="chips" data-name="hijos"></div><div class="msg">Elegí una opción.</div></div>
+  <div class="campo" data-req><label class="t">Querés (más) hijos?</label><div class="chips" data-name="quiereHijos"></div><div class="msg">Elegí una opción.</div></div>
+  <div class="campo" data-req><label class="t">Qué estás buscando</label><div class="cards" data-name="objetivo"></div><div class="msg">Elegí una opción.</div></div>
+  <div class="campo" data-req><label class="t">Fumás?</label><div class="chips" data-name="fuma"></div><div class="msg">Elegí una opción.</div></div>
+  <div class="campo" data-req><label class="t">Con qué frecuencia tomás alcohol?</label><div class="chips" data-name="bebe"></div><div class="msg">Elegí una opción.</div></div>
+  <div class="campo" data-req><label class="t" for="domingo">Cómo es un domingo ideal para vos?</label>
+    <textarea id="domingo" name="domingo" placeholder="Por ejemplo: desayuno largo, caminata y cine a la noche."></textarea><div class="msg">Contanos un poco.</div></div>
+</section>
+
+<!-- 6 · A quién buscás -->
+<section class="paso-sec hidden" data-paso="6">
+  <div class="kicker">Sección 3 · A quién buscás</div>
+  <h2>Con quién tiene sentido <em>presentarte</em></h2>
+  <p class="bajada">Usamos estas respuestas como filtro.</p>
+  <div class="campo" data-req data-v="edades"><label class="t">Edad de la persona que buscás</label>
+    <div class="fila f2">
+      <select id="edadMin" name="edadMin" aria-label="Edad mínima"><option value="">Desde</option></select>
+      <select id="edadMax" name="edadMax" aria-label="Edad máxima"><option value="">Hasta</option></select>
+    </div><div class="msg" id="edadMsg">Elegí la edad mínima y la máxima.</div></div>
+  <div class="campo" data-req><label class="t">Distancia</label><div class="cards" data-name="geo"></div><div class="msg">Elegí una opción.</div></div>
+  <div class="campo" data-req><label class="t">La altura de tu pareja…</label><div class="chips" data-name="alturaBuscada"></div><div class="msg">Elegí una opción.</div></div>
+  <div class="campo" data-v="alturaMin"><label class="t" for="alturaMin">Altura mínima <span class="opc">(opcional)</span></label>
+    <input type="text" id="alturaMin" name="alturaMin" inputmode="decimal" placeholder="1,75"><div class="msg">Escribila en metros, por ejemplo 1,75.</div></div>
+  <div class="campo"><label class="t">Preferencias físicas <span class="opc">(opcional)</span></label>
+    <div class="ayuda">Marcá solo lo que te importa. Lo que te da igual, dejalo así.</div>
+    <div class="grid-pref" id="gridPref"></div></div>
+  <div class="campo" data-req><label class="t">Respecto a hijos, busco a alguien que…</label><div class="cards" data-name="hijosBusca"></div><div class="msg">Elegí una opción.</div></div>
+  <div class="campo"><label class="t">No negociables <span class="opc">(opcional)</span></label>
+    <div class="ayuda">Lo que para vos sería un "no" definitivo. Lo usamos como filtro estricto.</div>
+    <div class="chips" data-name="dealbreakers" data-multi></div></div>
+  <div class="campo"><label class="t" for="otrosDb">Algún otro no negociable? <span class="opc">(opcional)</span></label>
+    <textarea id="otrosDb" name="otrosDb"></textarea></div>
+  <div class="campo" data-req><label class="t" for="cualidades">Qué cualidades valorás más en una persona?</label>
+    <div class="ayuda">Nos ayuda muchísimo.</div>
+    <textarea id="cualidades" name="cualidades"></textarea><div class="msg">Contanos al menos una o dos.</div></div>
+</section>
+
+<!-- 7 · Cómo llegaste -->
+<section class="paso-sec hidden" data-paso="7">
+  <div class="kicker">Sección 4 · Cómo llegaste</div>
+  <h2>Cómo conociste la <em>Red Velo</em></h2>
+  <p class="bajada">Nos da contexto para la llamada de validación.</p>
+  <div class="campo" data-req><div class="cards" data-name="fuente"></div><div class="msg">Elegí una opción.</div></div>
+  <div class="campo hidden" id="campoRecomendo" data-req data-cond="recomendo"><label class="t" for="recomendo">Nombre y apellido de quien te recomendó</label>
+    <input type="text" id="recomendo" name="recomendo"><div class="msg">Contanos quién te recomendó.</div></div>
+</section>
+
+<!-- 8 · Últimos detalles -->
+<section class="paso-sec hidden" data-paso="8">
+  <div class="kicker">Sección 5 · Últimos detalles</div>
+  <h2>Ya casi <em>estamos</em></h2>
+  <p class="bajada">Dos preguntas y listo.</p>
+  <div class="campo"><label class="t" for="algoMas">Algo más que quieras contarnos? <span class="opc">(opcional)</span></label>
+    <textarea id="algoMas" name="algoMas"></textarea></div>
+  <div class="campo" data-req><label class="t">Te interesaría conversar sobre sumarte como Cliente para que te hagamos una búsqueda activa?</label>
+    <div class="cards" data-name="interesCliente"></div><div class="msg">Elegí una opción.</div></div>
+  <div class="campo" data-req data-v="checks">
+    <label class="check"><input type="checkbox" id="consent"><span>Entiendo que sumarme es gratuito y sin búsqueda activa, y autorizo a Velo a guardar mi perfil de forma confidencial para considerarme en sus búsquedas internas. Puedo pedir la baja cuando quiera.</span></label>
+    <label class="check"><input type="checkbox" id="terminos"><span>Leí y acepto los <a href="/red-terminos" target="_blank" rel="noopener">Términos de la Red Velo</a> y la <a href="/privacidad" target="_blank" rel="noopener">Política de Privacidad</a>.</span></label>
+    <div class="msg">Para sumarte necesitamos que aceptes las dos.</div></div>
+</section>
+
+<!-- 9 · Verificación -->
+<section class="paso-sec hidden" data-paso="9">
+  <div class="kicker">Último paso</div>
+  <h2>Confirmá tu <em>mail</em></h2>
+  <p class="bajada">Te mandamos un código de 6 números a <b id="mailMostrado"></b>. Así sabemos que el perfil es tuyo.</p>
+  <div class="nota">Vence en 15 minutos. Si no lo ves en la bandeja de entrada, revisá spam o promociones.</div>
+  <div class="campo" data-req data-v="codigo">
+    <div class="codigo" id="codigo"></div>
+    <div class="msg" id="codigoMsg">El código no es correcto. Revisalo o pedí uno nuevo.</div>
+  </div>
+  <p style="font-size:14px;color:var(--gris)">No te llegó? <button class="link" type="button" id="btnReenviar">Pedí otro código</button> o revisá que el mail esté bien: <button class="link" type="button" onclick="mostrar(1)">corregir mail</button>.</p>
+  <div class="campo"><div class="kicker" style="margin:18px 0 8px">Resumen</div><div class="resumen" id="resumen"></div></div>
+</section>
+
+<!-- 10 · Fin -->
+<section class="paso-sec hidden fin" data-paso="10">
+  <div class="hero grande" style="text-align:center">
+    <svg viewBox="0 0 20 26" style="width:40px;height:52px;margin:0 auto 10px;display:block"><path fill="#e0c393" d="M10 0 C10.7 8.6 12.6 11.9 20 13 C12.6 14.1 10.7 17.4 10 26 C9.3 17.4 7.4 14.1 0 13 C7.4 11.9 9.3 8.6 10 0Z"/></svg>
+    <h1>Listo, ya aplicaste a la <em>Red Velo</em></h1>
+    <p class="bajada">En los próximos días una matchmaker te va a escribir por WhatsApp para coordinar una llamada corta y validar tu perfil.</p>
+  </div>
+  <p class="bajada">Mientras tanto, si querés conocer más sobre cómo trabajamos:</p>
+  <p><a class="btn sec" href="/" style="display:inline-block;text-decoration:none">Volver a meetvelo.co</a></p>
+</section>
+
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="enviando hidden" id="enviando"><svg viewBox="0 0 20 26"><path fill="#a9906f" d="M10 0 C10.7 8.6 12.6 11.9 20 13 C12.6 14.1 10.7 17.4 10 26 C9.3 17.4 7.4 14.1 0 13 C7.4 11.9 9.3 8.6 10 0Z"/></svg><span id="enviandoTxt">Enviando…</span></div>
+<div class="pie" id="pie"><div class="in">
+  <button class="btn sec" type="button" id="btnAtras">Atrás</button>
+  <button class="btn prim" type="button" id="btnSig">Empezar</button>
+</div></div>
+
+<script>
+/* This library is released under the MIT license, see https://github.com/nenadmarkus/picojs */
+pico = {}
+
+pico.unpack_cascade = function(bytes)
+{
+	//
+	const dview = new DataView(new ArrayBuffer(4));
+	/*
+		we skip the first 8 bytes of the cascade file
+		(cascade version number and some data used during the learning process)
+	*/
+	let p = 8;
+	/*
+		read the depth (size) of each tree first: a 32-bit signed integer
+	*/
+	dview.setUint8(0, bytes[p+0]), dview.setUint8(1, bytes[p+1]), dview.setUint8(2, bytes[p+2]), dview.setUint8(3, bytes[p+3]);
+	const tdepth = dview.getInt32(0, true);
+	p = p + 4
+	/*
+		next, read the number of trees in the cascade: another 32-bit signed integer
+	*/
+	dview.setUint8(0, bytes[p+0]), dview.setUint8(1, bytes[p+1]), dview.setUint8(2, bytes[p+2]), dview.setUint8(3, bytes[p+3]);
+	const ntrees = dview.getInt32(0, true);
+	p = p + 4
+	/*
+		read the actual trees and cascade thresholds
+	*/
+	const tcodes_ls = [];
+	const tpreds_ls = [];
+	const thresh_ls = [];
+	for(let t=0; t<ntrees; ++t)
+	{
+		// read the binary tests placed in internal tree nodes
+		Array.prototype.push.apply(tcodes_ls, [0, 0, 0, 0]);
+		Array.prototype.push.apply(tcodes_ls, bytes.slice(p, p+4*Math.pow(2, tdepth)-4));
+		p = p + 4*Math.pow(2, tdepth)-4;
+		// read the prediction in the leaf nodes of the tree
+		for(let i=0; i<Math.pow(2, tdepth); ++i)
+		{
+			dview.setUint8(0, bytes[p+0]), dview.setUint8(1, bytes[p+1]), dview.setUint8(2, bytes[p+2]), dview.setUint8(3, bytes[p+3]);
+			tpreds_ls.push(dview.getFloat32(0, true));
+			p = p + 4;
+		}
+		// read the threshold
+		dview.setUint8(0, bytes[p+0]), dview.setUint8(1, bytes[p+1]), dview.setUint8(2, bytes[p+2]), dview.setUint8(3, bytes[p+3]);
+		thresh_ls.push(dview.getFloat32(0, true));
+		p = p + 4;
+	}
+	const tcodes = new Int8Array(tcodes_ls);
+	const tpreds = new Float32Array(tpreds_ls);
+	const thresh = new Float32Array(thresh_ls);
+	/*
+		construct the classification function from the read data
+	*/
+	function classify_region(r, c, s, pixels, ldim)
+	{
+		 r = 256*r;
+		 c = 256*c;
+		 let root = 0;
+		 let o = 0.0;
+		 const pow2tdepth = Math.pow(2, tdepth) >> 0; // '>>0' transforms this number to int
+
+		 for(let i=0; i<ntrees; ++i)
+		 {
+			let idx = 1;
+			for(let j=0; j<tdepth; ++j)
+				// we use '>> 8' here to perform an integer division: this seems important for performance
+				idx = 2*idx + (pixels[((r+tcodes[root + 4*idx + 0]*s) >> 8)*ldim+((c+tcodes[root + 4*idx + 1]*s) >> 8)]<=pixels[((r+tcodes[root + 4*idx + 2]*s) >> 8)*ldim+((c+tcodes[root + 4*idx + 3]*s) >> 8)]);
+
+			 o = o + tpreds[pow2tdepth*i + idx-pow2tdepth];
+
+			 if(o<=thresh[i])
+				 return -1;
+
+			 root += 4*pow2tdepth;
+		}
+		return o - thresh[ntrees-1];
+	}
+	/*
+		we're done
+	*/
+	return classify_region;
+}
+
+pico.run_cascade = function(image, classify_region, params)
+{
+	const pixels = image.pixels;
+	const nrows = image.nrows;
+	const ncols = image.ncols;
+	const ldim = image.ldim;
+
+	const shiftfactor = params.shiftfactor;
+	const minsize = params.minsize;
+	const maxsize = params.maxsize;
+	const scalefactor = params.scalefactor;
+
+	let scale = minsize;
+	const detections = [];
+
+	while(scale<=maxsize)
+	{
+		const step = Math.max(shiftfactor*scale, 1) >> 0; // '>>0' transforms this number to int
+		const offset = (scale/2 + 1) >> 0;
+
+		for(let r=offset; r<=nrows-offset; r+=step)
+			for(let c=offset; c<=ncols-offset; c+=step)
+			{
+				const q = classify_region(r, c, scale, pixels, ldim);
+				if (q > 0.0)
+					detections.push([r, c, scale, q]);
+			}
+		
+		scale = scale*scalefactor;
+	}
+
+    return detections;
+}
+
+pico.cluster_detections = function(dets, iouthreshold)
+{
+	/*
+		sort detections by their score
+	*/
+	dets = dets.sort(function(a, b) {
+		return b[3] - a[3];
+	});
+	/*
+		this helper function calculates the intersection over union for two detections
+	*/
+	function calculate_iou(det1, det2)
+	{
+		// unpack the position and size of each detection
+		const r1=det1[0], c1=det1[1], s1=det1[2];
+		const r2=det2[0], c2=det2[1], s2=det2[2];
+		// calculate detection overlap in each dimension
+		const overr = Math.max(0, Math.min(r1+s1/2, r2+s2/2) - Math.max(r1-s1/2, r2-s2/2));
+		const overc = Math.max(0, Math.min(c1+s1/2, c2+s2/2) - Math.max(c1-s1/2, c2-s2/2));
+		// calculate and return IoU
+		return overr*overc/(s1*s1+s2*s2-overr*overc);
+	}
+	/*
+		do clustering through non-maximum suppression
+	*/
+	const assignments = new Array(dets.length).fill(0);
+	const clusters = [];
+	for(let i=0; i<dets.length; ++i)
+	{
+		// is this detection assigned to a cluster?
+		if(assignments[i]==0)
+		{
+			// it is not:
+			// now we make a cluster out of it and see whether some other detections belong to it
+			let r=0.0, c=0.0, s=0.0, q=0.0, n=0;
+			for(let j=i; j<dets.length; ++j)
+				if(calculate_iou(dets[i], dets[j])>iouthreshold)
+				{
+					assignments[j] = 1;
+					r = r + dets[j][0];
+					c = c + dets[j][1];
+					s = s + dets[j][2];
+					q = q + dets[j][3];
+					n = n + 1;
+				}
+			// make a cluster representative
+			clusters.push([r/n, c/n, s/n, q]);
+		}
+	}
+
+	return clusters;
+}
+
+pico.instantiate_detection_memory = function(size)
+{
+	/*
+		initialize a circular buffer of `size` elements
+	*/
+	let n = 0;
+	const memory = [];
+	for(let i=0; i<size; ++i)
+		memory.push([]);
+	/*
+		build a function that:
+		(1) inserts the current frame's detections into the buffer;
+		(2) merges all detections from the last `size` frames and returns them
+	*/
+	function update_memory(dets)
+	{
+		memory[n] = dets;
+		n = (n+1)%memory.length;
+		dets = [];
+		for(i=0; i<memory.length; ++i)
+			dets = dets.concat(memory[i]);
+		//
+		return dets;
+	}
+	/*
+		we're done
+	*/
+	return update_memory;
+}
+
+</script>
+<script>
+const OPC = {
+  genero:['Hombre','Mujer','No binario'],
+  busca:['Mujeres','Hombres','Indistinto'],
+  formacion:['Primario','Secundario','Terciario','Universitario','Posgrado / Máster','Doctorado'],
+  religion:['Católica','Judía','Cristiana / Evangélica','Atea / Agnóstica','Otra','Prefiero no responder'],
+  religionImp:['Muy importante','Algo importante','No es importante'],
+  estadoCivil:['Soltero/a','Divorciado/a','Separado/a','Viudo/a'],
+  hijos:['No','Sí, conviven conmigo','Sí, ya independientes'],
+  quiereHijos:['Sí','No','Abierto/a a conversarlo'],
+  objetivo:['Una relación seria','Matrimonio / proyecto a largo plazo','Sin apuro, abierto/a a ver qué surge'],
+  fuma:['No','Sí'],
+  bebe:['No bebo','Moderadamente','Con frecuencia'],
+  geo:['Solo alguien de mi ciudad','También de otra ciudad si podemos vernos seguido','Abierto/a a mudarme por la persona correcta'],
+  alturaBuscada:['No es un factor','Que sea más alto/a que yo','Que sea más bajo/a que yo','Parecida a la mía'],
+  hijosBusca:['Quiera tener hijos','No quiera tener (más) hijos','Me da igual / lo charlamos'],
+  dealbreakers:['Que beba en exceso','Que fume','Que consuma drogas','Que ya tenga hijos chicos','Diferencias religiosas','Diferencias políticas marcadas o fanatismo','Que no busque algo serio','Que no tenga estabilidad económica','Que no tenga formación universitaria','Que no cuide su salud o su aspecto'],
+  fuente:['Me recomendó un miembro de la red','Me lo recomendó un amigo/a o conocido','Vi una nota de prensa o entrevista','Por una encuesta','Redes sociales','LinkedIn','Encontré el sitio directamente','IA (ChatGPT u otra)','Otro'],
+  interesCliente:['Sí, me interesaría conversar sobre la opción Cliente','Prefiero por ahora ser solo parte de la Red Velo']
+};
+const SUB = {objetivo:{'Sin apuro, abierto/a a ver qué surge':'Conocer a alguien a tu ritmo'},interesCliente:{'Sí, me interesaría conversar sobre la opción Cliente':'Te contamos cómo es la búsqueda personalizada, sin compromiso'}};
+const PAISES = ['Argentina','Uruguay','Chile','Paraguay','Perú','México','Colombia','Brasil','España','Estados Unidos','Otro'];
+const CIUDADES = {
+  'Argentina':['Buenos Aires (CABA/GBA)','La Plata','Mar del Plata','Bahía Blanca','Córdoba','Río Cuarto','Rosario','Santa Fe','Paraná','Mendoza','San Juan','San Luis','San Miguel de Tucumán','Salta','Jujuy','Neuquén','Bariloche','Comodoro Rivadavia','Ushuaia','Santa Rosa','Posadas','Corrientes','Resistencia','Otra'],
+  'Uruguay':['Montevideo','Punta del Este','Colonia','Otra'],
+  'Estados Unidos':['Miami','Nueva York','Los Ángeles','Otra']
+};
+const PREF = ['Barba','Tatuajes visibles','Piercings','Calvicie','Contextura delgada','Contextura robusta','Que haga deporte con regularidad','Estilo elegante'];
+const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const RX = { // las mismas reglas del Google Form actual
+  tel:/^\+[1-9][0-9]{0,3}([ -]?[0-9]){7,14}$/,
+  altura:/^(1\.[4-9][0-9]|2\.[01][0-9]|2\.20)$/,
+  linkedin:/linkedin\.com/i,
+  ciudad:/^[A-Za-zÀ-ÖØ-öø-ÿ' .-]{2,40}$/,
+  email:/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+};
+let toastT;
+function avisar(t){ const el=document.getElementById('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('on'),4200); }
+const API = 'https://script.google.com/macros/s/AKfycbxZQJDwT9pv_Nb_etCvGAlaMUAuZl8K1lqY0c_0Ywz82Iktv1we9rKoplD-rut0kBHg/exec';
+const ERRORES = {email_invalido:'Revisá el mail, parece que tiene un error.', demasiados_intentos:'Hiciste muchos intentos seguidos. Esperá un rato y probá de nuevo.',
+  codigo_incorrecto:'El código no es correcto. Revisalo o pedí uno nuevo.', codigo_vencido:'El código venció. Pedí uno nuevo con el botón de abajo.', antibots:'No pudimos validar el envío. Recargá la página y probá de nuevo.', interno:'Tuvimos un problema de nuestro lado. Probá de nuevo en unos minutos.'};
+function api(body){
+  return fetch(API, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(Object.assign({ web_hp: (document.getElementById('web_hp')||{}).value || '' }, body)) })
+    .then(r => r.json()).catch(() => ({ ok:false, error:'red' }));
+}
+function cargando(on, txt){ $('#enviando').classList.toggle('hidden', !on); if (txt) $('#enviandoTxt').textContent = txt; $('#btnSig').disabled = on; }
+function tag(ev){ try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: ev, form_name: 'red-velo-web' }); } catch(e){} }
+async function pedirCodigo(){
+  const r = await api({ accion:'codigo', email:v('email'), nombre:v('nombre') });
+  if (!r.ok){ avisar(ERRORES[r.error] || 'No pudimos mandarte el código. Revisá tu conexión y probá de nuevo.'); return false; }
+  return true;
+}
+const TOTAL = 9;
+const SECCIONES = [['Quién sos',[1,2,3,4]],['Tu momento',[5]],['A quién buscás',[6]],['Cómo llegaste',[7]],['Últimos detalles',[8]],['Confirmación',[9]]];
+const STAR = '<svg viewBox="0 0 20 26"><path d="M10 0 C10.7 8.6 12.6 11.9 20 13 C12.6 14.1 10.7 17.4 10 26 C9.3 17.4 7.4 14.1 0 13 C7.4 11.9 9.3 8.6 10 0Z"/></svg>';
+document.querySelectorAll('[data-paso]').forEach(sec => {
+  const p = +sec.dataset.paso; if (p===0 || p===10) return;
+  const k = sec.querySelector(':scope > .kicker'), h = sec.querySelector(':scope > h2'), b = sec.querySelector(':scope > .bajada');
+  const hero = document.createElement('div'); hero.className = 'hero';
+  hero.innerHTML = STAR.replace('<svg','<svg class="star"');
+  [k,h,b].forEach(el => el && hero.appendChild(el));
+  sec.prepend(hero);
+});
+document.querySelector('#pasos ol').innerHTML = SECCIONES.map(s => `<li>${STAR}<span>${s[0]}</span></li>`).join('');
+let paso = 0, fotos = [], mitad = false, guardT;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+// ---------- construir opciones ----------
+$$('[data-name]').forEach(box => {
+  const n = box.dataset.name, multi = box.hasAttribute('data-multi'), card = box.classList.contains('cards');
+  box.innerHTML = OPC[n].map(o => `<label class="${card?'card':'chip'}"><input type="${multi?'checkbox':'radio'}" name="${n}" value="${o}"><span>${o}${card&&SUB[n]&&SUB[n][o]?'<small>'+SUB[n][o]+'</small>':''}</span></label>`).join('');
+});
+const fill = (sel, arr, fmt) => arr.forEach(v => sel.insertAdjacentHTML('beforeend', `<option value="${v}">${fmt?fmt(v):v}</option>`));
+fill($('#nacDia'), Array.from({length:31},(_,i)=>i+1));
+fill($('#nacMes'), MESES.map((m,i)=>i+1), v=>MESES[v-1]);
+fill($('#nacAnio'), Array.from({length:2008-1930+1},(_,i)=>2008-i));
+fill($('#edadMin'), Array.from({length:84},(_,i)=>i+18));
+fill($('#edadMax'), Array.from({length:84},(_,i)=>i+18));
+fill($('#pais'), PAISES);
+$('#gridPref').innerHTML = PREF.map((p,i)=>`<div class="gr"><span>${p}</span><div class="seg">${['Me gusta','Me da igual','Prefiero que no'].map(o=>`<label><input type="radio" name="pref${i}" value="${o}" ${o==='Me da igual'?'checked':''}><span>${o}</span></label>`).join('')}</div></div>`).join('');
+$('#codigo').innerHTML = Array.from({length:6},(_,i)=>`<input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito ${i+1}">`).join('');
+
+// ---------- condicionales ----------
+function actualizarCondicionales(){
+  const pais = $('#pais').value;
+  const lista = CIUDADES[pais];
+  $('#campoCiudadLista').classList.toggle('hidden', !lista);
+  $('#campoCiudadLibre').classList.toggle('hidden', !pais || !!lista);
+  if (lista && $('#ciudad').dataset.pais !== pais){
+    $('#ciudad').innerHTML = '<option value="">Elegí tu ciudad</option>' + lista.map(c=>`<option>${c}</option>`).join('');
+    $('#ciudad').dataset.pais = pais;
+  }
+  const f = val('fuente');
+  $('#campoRecomendo').classList.toggle('hidden', !/recomend/i.test(f||''));
+  $('#telAyuda').textContent = $('#telPais').value==='otro' ? 'Escribilo completo, empezando con + y el código de país.' : 'Código de área y número, sin el 0 ni el 15.';
+}
+document.addEventListener('change', e => { actualizarCondicionales(); limpiarError(e.target); guardar(); });
+document.addEventListener('input', e => { limpiarError(e.target); guardar(); });
+function limpiarError(el){ const c = el.closest && el.closest('.campo'); if (c) c.classList.remove('err'); }
+
+// ---------- lectura ----------
+function val(n){ const el = document.querySelector(`[name="${n}"]:checked`); return el ? el.value : ''; }
+function vals(n){ return $$(`[name="${n}"]:checked`).map(e=>e.value); }
+const v = id => ($('#'+id).value||'').trim();
+const normAltura = s => s.replace(',', '.').replace(/\s|m$/gi,'');
+function telefono(){
+  const p = $('#telPais').value, n = v('tel').replace(/[^\d+ -]/g,'');
+  if (p === 'otro') return n;
+  return (p + ' ' + n.replace(/^0+/, '').replace(/^15/, '')).replace(/\s+/g,' ').trim();
+}
+function edad(a,m,d){
+  const dt = new Date(a, m-1, d); if (dt.getMonth() !== m-1) return null;
+  const h = new Date(); let e = h.getFullYear()-a; if (h.getMonth()+1<m || (h.getMonth()+1===m && h.getDate()<d)) e--; return e;
+}
+
+// ---------- validación por paso ----------
+function validarPaso(p){
+  let ok = true;
+  const sec = document.querySelector(`[data-paso="${p}"]`);
+  sec.querySelectorAll('.campo').forEach(c => {
+    if (c.classList.contains('hidden')) return;
+    let bien = true;
+    const req = c.hasAttribute('data-req'), tipo = c.dataset.v;
+    const input = c.querySelector('input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea');
+    const grupo = c.querySelector('[data-name]');
+    if (req && grupo && !grupo.hasAttribute('data-multi') && !val(grupo.dataset.name)) bien = false;
+    if (req && !grupo && !tipo && input && !input.value.trim()) bien = false;
+    if (tipo === 'email') bien = RX.email.test(v('email'));
+    if (tipo === 'tel') bien = RX.tel.test(telefono());
+    if (tipo === 'nac'){
+      const d=+v('nacDia'), m=+v('nacMes'), a=+v('nacAnio');
+      if (!d||!m||!a){ bien=false; $('#nacMsg').textContent='Elegí día, mes y año.'; }
+      else { const e = edad(a,m,d); if (e===null){bien=false;$('#nacMsg').textContent='Esa fecha no existe, revisala.';} else if (e<18){bien=false;$('#nacMsg').textContent='Para sumarte tenés que ser mayor de 18 años.';} }
+    }
+    if (tipo === 'altura') bien = RX.altura.test(normAltura(v('altura')));
+    if (tipo === 'alturaMin') bien = !v('alturaMin') || RX.altura.test(normAltura(v('alturaMin')));
+    if (tipo === 'linkedin') bien = !v('linkedin') || RX.linkedin.test(v('linkedin'));
+    if (tipo === 'ciudadLibre') bien = RX.ciudad.test(v('ciudadLibre'));
+    if (tipo === 'fotos') bien = fotos.length > 0;
+    if (tipo === 'edades'){
+      const a=+v('edadMin'), b=+v('edadMax');
+      if (!a||!b){bien=false;$('#edadMsg').textContent='Elegí la edad mínima y la máxima.';}
+      else if (a>b){bien=false;$('#edadMsg').textContent='La edad mínima tiene que ser menor que la máxima.';}
+    }
+    if (tipo === 'checks') bien = $('#consent').checked && $('#terminos').checked;
+    if (tipo === 'codigo'){ bien = /^\d{6}$/.test($$('#codigo input').map(i=>i.value).join('')); if (!bien) $('#codigoMsg').textContent = 'Escribí los 6 números del código.'; }
+    c.classList.toggle('err', !bien);
+    if (!bien && ok){ ok = false; c.scrollIntoView({behavior:'smooth', block:'center'}); }
+  });
+  return ok;
+}
+
+// ---------- navegación ----------
+function mostrar(p){
+  paso = p;
+  $$('[data-paso]').forEach(s => s.classList.toggle('hidden', +s.dataset.paso !== p));
+  const iAct = SECCIONES.findIndex(s => s[1].includes(p));
+  $$('#pasos li').forEach((li,i) => { li.classList.toggle('hecho', iAct>-1 && i<iAct); li.classList.toggle('actual', i===iAct); });
+  $('#pasos').classList.toggle('hidden', p===0 || p===10);
+  $('#lblPaso').textContent = iAct>-1 ? `Sección ${Math.min(iAct+1,5)} de 5` : '';
+  if (p===9) $('#lblPaso').textContent = 'Último paso';
+  if (p===5 && !mitad){ mitad = true; setTimeout(()=>avisar('Ya vas por la mitad. Tu avance queda guardado.'),400); }
+  $('#btnAtras').classList.toggle('hidden', p===0 || p===10);
+  $('#pie').classList.toggle('hidden', p===10);
+  $('#btnSig').textContent = p===0 ? 'Empezar' : p===8 ? 'Confirmar mi mail' : p===9 ? 'Enviar mi perfil' : 'Seguir';
+  if (p===9){ $('#mailMostrado').textContent = v('email'); armarResumen(); $$('#codigo input').forEach(i=>i.value=''); setTimeout(()=>$('#codigo input').focus(),300); }
+  window.scrollTo({top:0, behavior:'instant'});
+  guardar();
+}
+$('#btnSig').onclick = async () => {
+  if (paso>0 && !validarPaso(paso)) return;
+  if (paso===0) tag('red_velo_web_inicio');
+  if (paso===8){
+    cargando(true, 'Mandándote el código…');
+    const ok = await pedirCodigo(); cargando(false);
+    if (!ok) return;
+    tag('red_velo_web_codigo'); mostrar(9); return;
+  }
+  if (paso===9){
+    cargando(true, 'Enviando tu perfil y tus fotos… Puede tardar unos segundos.');
+    let fotosB64 = [];
+    try { fotosB64 = await Promise.all(fotos.map(f => aBase64(f.blob).then(b => ({ nombre:f.nombre, base64:b })))); } catch(e){}
+    const r = await api({ accion:'registrar', email:v('email'), codigo:$$('#codigo input').map(i=>i.value).join(''), respuestas:respuestasForm(), fotos:fotosB64 });
+    cargando(false);
+    if (!r.ok){
+      if (r.error==='codigo_incorrecto' || r.error==='codigo_vencido' || r.error==='demasiados_intentos'){ $('#codigoMsg').textContent = ERRORES[r.error]; $('#codigo').closest('.campo').classList.add('err'); }
+      else avisar(ERRORES[r.error] || 'No pudimos enviar tu perfil. Revisá tu conexión y probá de nuevo: no se perdió nada.');
+      return;
+    }
+    tag('red_velo_web_enviado');
+    try{localStorage.removeItem('veloRegistro')}catch(e){}
+    mostrar(10); return;
+  }
+  mostrar(paso+1);
+};
+$('#btnReenviar').onclick = async () => { cargando(true, 'Mandándote un código nuevo…'); const ok = await pedirCodigo(); cargando(false); if (ok) avisar('Listo, te mandamos un código nuevo.'); };
+function aBase64(blob){ return new Promise((ok, mal) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result)); fr.onerror = mal; fr.readAsDataURL(blob); }); }
+$('#btnAtras').onclick = () => mostrar(Math.max(0,paso-1));
+
+// código de 6 dígitos
+$('#codigo').addEventListener('input', e => { if (e.target.value && e.target.nextElementSibling) e.target.nextElementSibling.focus(); });
+$('#codigo').addEventListener('keydown', e => { if (e.key==='Backspace' && !e.target.value && e.target.previousElementSibling) e.target.previousElementSibling.focus(); });
+$('#codigo').addEventListener('paste', e => { const t=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6); if(t){ e.preventDefault(); $$('#codigo input').forEach((i,k)=>i.value=t[k]||''); } });
+
+// ---------- fotos: achicar, pasar a JPG y sacar metadatos ----------
+function pintarFotos(){
+  const box = $('#fotos');
+  box.innerHTML = fotos.map((f,i)=>`<div class="foto"><img src="${f.url}" alt="Foto ${i+1}"><button type="button" aria-label="Quitar" data-i="${i}">×</button><span class="tag${f.alerta?' alerta':''}">${f.alerta||(i===0?'Principal':'Lista')}</span></div>`).join('') +
+    (fotos.length<5 ? `<label class="add" for="fotoInput"><b>+</b>${fotos.length? 'Agregar otra' : 'Subir fotos'}</label>` : '');
+  box.querySelectorAll('button').forEach(b => b.onclick = () => { fotos.splice(+b.dataset.i,1); pintarFotos(); });
+}
+$('#fotoInput').onchange = async e => {
+  const archivos = [...e.target.files].slice(0, 5-fotos.length);
+  for (const f of archivos){
+    try {
+      const ia = await revisarIA(f);            // antes de achicar: después ya no quedan los datos del archivo
+      let src = f;
+      if (/heic|heif/i.test(f.type) || /\.(heic|heif)$/i.test(f.name)) src = await heicAJpg(f);
+      const ft = await achicar(src); ft.ia = ia;
+      const caras = contarCaras(ft.canvas); delete ft.canvas;
+      if (!ft.alerta && caras > 1) ft.alerta = 'Varias personas';
+      if (!ft.alerta && caras === 0) ft.alerta = 'Sin cara visible';
+      fotos.push(ft);
+      const MSJ = {'Muy chica':'Esa foto tiene poca resolución. Si tenés una más grande, mejor.','Muy oscura':'Esa foto salió oscura. Si tenés una con más luz, mejor.',
+        'Varias personas':'Parece que hay varias personas en esta foto. Funcionan mejor las fotos donde estés solo/a.',
+        'Sin cara visible':'No encontramos tu cara en esta foto. Sumá al menos una donde se te vea bien la cara.'};
+      if (ft.alerta) avisar(MSJ[ft.alerta]);
+    } catch(err){ avisar('No pudimos leer "'+f.name+'". Probá con otra foto.'); }
+  }
+  e.target.value=''; pintarFotos(); limpiarError($('#fotos'));
+};
+let heicLib = null;
+function heicAJpg(file){
+  avisar('Convirtiendo la foto del iPhone…');
+  if (!heicLib) heicLib = new Promise((ok, mal) => { const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js'; sc.onload = () => ok(window.heic2any); sc.onerror = mal; document.head.appendChild(sc); });
+  return heicLib.then(h => h({ blob:file, toType:'image/jpeg', quality:.9 })).then(b => Array.isArray(b) ? b[0] : b);
+}
+function achicar(file){
+  return new Promise((ok, mal) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const max = 1600, r = Math.min(1, max/Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width*r); c.height = Math.round(img.height*r);
+      const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, c.width, c.height); // dibujar en canvas descarta EXIF y GPS
+      let alerta = '';
+      if (Math.min(img.width, img.height) < 500) alerta = 'Muy chica';
+      else { const t = document.createElement('canvas'); t.width = t.height = 32; const tx = t.getContext('2d'); tx.drawImage(c,0,0,32,32);
+        const px = tx.getImageData(0,0,32,32).data; let l=0; for (let i=0;i<px.length;i+=4) l += .2126*px[i]+.7152*px[i+1]+.0722*px[i+2];
+        if (l/(px.length/4) < 55) alerta = 'Muy oscura'; }
+      c.toBlob(b => { URL.revokeObjectURL(url); ok({ blob:b, alerta, canvas:c, url:URL.createObjectURL(b), kb:Math.round(b.size/1024), nombre:file.name.replace(/\.[^.]+$/,'')+'.jpg' }); }, 'image/jpeg', 0.85);
+    };
+    img.onerror = mal; img.src = url;
+  });
+}
+
+// ---------- caras (pico.js, corre en el dispositivo) ----------
+let clasificar = null;
+fetch('/registro/facefinder.bin').then(r => r.arrayBuffer()).then(b => { clasificar = pico.unpack_cascade(new Int8Array(b)); }).catch(()=>{});
+function contarCaras(src){
+  if (!clasificar) return -1;
+  return Math.max(cararEn(src, 480, 30), cararEn(src, 960, 20));   // dos escalas: caras grandes y caras chicas
+}
+function cararEn(src, lado, minimo){
+  const r = Math.min(1, lado/Math.max(src.width, src.height));
+  const W = Math.round(src.width*r), H = Math.round(src.height*r);
+  const c = document.createElement('canvas'); c.width=W; c.height=H; const x = c.getContext('2d'); x.drawImage(src,0,0,W,H);
+  const px = x.getImageData(0,0,W,H).data, g = new Uint8Array(W*H);
+  for (let i=0;i<W*H;i++) g[i] = (2*px[4*i]+7*px[4*i+1]+px[4*i+2])/10;
+  let d = pico.run_cascade({pixels:g, nrows:H, ncols:W, ldim:W}, clasificar, {shiftfactor:.1, minsize:minimo, maxsize:1000, scalefactor:1.1});
+  d = pico.cluster_detections(d, .2).filter(q => q[3] > 5);
+  if (!d.length) return 0;
+  const mayor = Math.max(...d.map(q=>q[2]));
+  return d.filter(q => q[2] >= mayor*.45).length;   // no contamos caras muy chicas del fondo
+}
+
+// ---------- señales de IA en el archivo (no se le avisa a la persona) ----------
+async function revisarIA(file){
+  const motivos = [];
+  if (/^(file_0{4,}|chatgpt image|dall[·\-]?e|gemini_generated|midjourney|leonardo|firefly|ideogram|flux)/i.test(file.name)) motivos.push('nombre de archivo típico de IA');
+  try {
+    const buf = new Uint8Array(await file.slice(0, Math.min(file.size, 600000)).arrayBuffer());
+    let t = ''; for (let i=0;i<buf.length;i+=8192) t += String.fromCharCode.apply(null, buf.subarray(i, i+8192));
+    const marcas = [['c2pa','credenciales de contenido (C2PA)'],['trainedAlgorithmicMedia','metadato de imagen generada por IA'],['OpenAI','OpenAI'],['DALL','DALL·E'],['Midjourney','Midjourney'],['Adobe Firefly','Adobe Firefly'],['Stable Diffusion','Stable Diffusion'],['Made with Google AI','Google AI']];
+    marcas.forEach(([m,txt]) => { if (t.includes(m) && !motivos.includes(txt)) motivos.push(txt); });
+  } catch(e){}
+  return motivos.join(', ');
+}
+
+// ---------- resumen y payload ----------
+function armarResumen(){
+  const filas = [
+    ['Nombre', v('nombre')], ['Mail', v('email')], ['WhatsApp', telefono()],
+    ['Nacimiento', `${v('nacDia')}/${v('nacMes')}/${v('nacAnio')}`], ['Vive en', [ciudadFinal(), v('pais')].filter(Boolean).join(', ')],
+    ['Busca', `${val('busca')} de ${v('edadMin')} a ${v('edadMax')}`], ['Fotos', fotos.length + ' de 5'],
+    ['Interés Cliente', /^Sí/.test(val('interesCliente')) ? 'Sí' : 'Solo la Red']
+  ];
+  $('#resumen').innerHTML = filas.map(([a,b])=>`<div class="r"><span>${a}</span><span>${b||'-'}</span></div>`).join('') +
+    `<div class="r"><span></span><span><button class="link" type="button" onclick="mostrar(1)">Editar mis datos</button></span></div>`;
+}
+function ciudadFinal(){ return CIUDADES[v('pais')] ? v('ciudad') : v('ciudadLibre'); }
+function respuestasForm(){
+  // Mismos títulos que las preguntas del Google Form: el script los procesa igual
+  const PF = 'Preferencias físicas (opcional)';
+  const d=+v('nacDia'), m=+v('nacMes'), a=+v('nacAnio');
+  const r = {
+    'Nombre y apellido': v('nombre'),
+    'WhatsApp (con código de país)': telefono(),
+    'Día de nacimiento (1-31)': String(d), 'Mes de nacimiento': MESES[m-1] || '', 'Año de nacimiento (AAAA)': String(a),
+    'Género': val('genero'), 'Altura (en metros)': normAltura(v('altura')),
+    '¿A quién te gustaría conocer?': val('busca'), 'Máximo nivel de estudios': val('formacion'),
+    'Profesión / cargo actual': v('profesion'), 'Empresa (si estás trabajando)': v('empresa'),
+    'Religión': val('religion'), '¿Qué tan importante es para vos compartir la religión?': val('religionImp'),
+    'Tu perfil de LinkedIn (link)': v('linkedin'), 'Tu Instagram': v('instagram'),
+    'Hobbies / pasiones': v('hobbies'), 'Clubes, instituciones u organizaciones profesionales': v('clubes'),
+    '¿Cómo te describirían tus amigos?': v('describen'),
+    'País donde vivís': v('pais'),
+    'Estado civil actual': val('estadoCivil'), '¿Tenés hijos?': val('hijos'), '¿Querés (más) hijos?': val('quiereHijos'),
+    '¿Qué estás buscando?': val('objetivo'), '¿Fumás?': val('fuma'), '¿Con qué frecuencia tomás alcohol?': val('bebe'),
+    '¿Cómo es un domingo ideal para vos?': v('domingo'),
+    'Edad mínima que buscás': v('edadMin'), 'Edad máxima que buscás': v('edadMax'),
+    'Disposición geográfica': val('geo'), 'La altura de tu pareja…': val('alturaBuscada'),
+    'Altura mínima de tu pareja (opcional)': v('alturaMin') ? normAltura(v('alturaMin')) : '',
+    'Respecto a hijos, busco a alguien que…': val('hijosBusca'), 'No negociables (dealbreakers)': vals('dealbreakers'),
+    '¿Algún otro dealbreaker? (opcional)': v('otrosDb'), '¿Qué cualidades valorás más en una persona?': v('cualidades'),
+    '¿Cómo conociste la Red Velo?': val('fuente'), 'Nombre y apellido de quien te recomendó': /recomend/i.test(val('fuente')) ? v('recomendo') : '',
+    '¿Algo más que quieras contarnos?': v('algoMas'),
+    '¿Te interesaría conversar sobre sumarte como Cliente para que te hagamos una búsqueda activa, o preferís por ahora ser solo parte de la Red Velo?': val('interesCliente'),
+    'Términos y Privacidad de la Red Velo': $('#terminos').checked ? 'Acepto los Términos de la Red Velo y la Política de Privacidad' : '',
+    'Consentimiento': $('#consent').checked ? 'Autorizo el uso confidencial de mi perfil' : ''
+  };
+  if (CIUDADES[v('pais')]) r['Ciudad donde vivís'] = v('ciudad'); else r['Ciudad donde vivís (escribila)'] = v('ciudadLibre');
+  PREF.forEach((p,i) => { const x = val('pref'+i); if (x && x !== 'Me da igual') r[PF+' ['+p+']'] = x; });
+  const ia = fotos.map((f,i)=>f.ia ? `foto ${i+1}: ${f.ia}` : '').filter(Boolean);
+  if (ia.length) r['_notasWeb'] = 'Revisar fotos: posible IA (' + ia.join('; ') + ').';
+  Object.keys(r).forEach(k => { if (r[k] === '' || (Array.isArray(r[k]) && !r[k].length)) delete r[k]; });
+  return r;
+}
+
+// ---------- guardar progreso en este dispositivo ----------
+function guardar(){
+  try {
+    const datos = { paso: paso===10?0:paso, campos:{} };
+    $$('input,select,textarea').forEach(el => {
+      if (!el.name && !el.id) return; if (el.type==='file') return;
+      const k = el.name || el.id;
+      if (el.type==='radio'){ if (el.checked) datos.campos[k]=el.value; }
+      else if (el.type==='checkbox'){ if (el.name){ datos.campos[k]=(datos.campos[k]||[]); if (el.checked) datos.campos[k].push(el.value); } else datos.campos[el.id]=el.checked; }
+      else datos.campos[k]=el.value;
+    });
+    localStorage.setItem('veloRegistro', JSON.stringify(datos));
+    if (paso>0 && paso<10){ $('#guardado').classList.add('on'); clearTimeout(guardT); guardT=setTimeout(()=>$('#guardado').classList.remove('on'),1600); }
+  } catch(e){}
+}
+function restaurar(){
+  try {
+    const d = JSON.parse(localStorage.getItem('veloRegistro')||'null'); if (!d) return;
+    Object.entries(d.campos).forEach(([k,val]) => {
+      const els = $$(`[name="${k}"]`);
+      if (els.length && (els[0].type==='radio'||els[0].type==='checkbox')){ els.forEach(e=>e.checked = Array.isArray(val)? val.includes(e.value) : e.value===val); }
+      else { const el = document.getElementById(k) || els[0]; if (!el) return; if (el.type==='checkbox') el.checked=val; else el.value=val; }
+    });
+    actualizarCondicionales();
+    if (d.campos.ciudad) $('#ciudad').value = d.campos.ciudad;
+    if (d.paso>0 && d.paso<9) mostrar(d.paso);
+  } catch(e){}
+}
+function reiniciar(){ try{localStorage.removeItem('veloRegistro')}catch(e){} location.reload(); }
+
+pintarFotos(); actualizarCondicionales(); mostrar(0); restaurar();
+</script>
+</body>
+</html>
