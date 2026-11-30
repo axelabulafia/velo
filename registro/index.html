@@ -774,6 +774,15 @@ $('#btnSig').onclick = async () => {
       return;
     }
     tag('red_velo_web_enviado');
+    try {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        'event': 'registro_red_velo_completado',
+        'form_type': 'red_velo_nativa',
+        'value': 5000,
+        'currency': 'ARS'
+      });
+    } catch(e){}
     try{localStorage.removeItem('veloRegistro')}catch(e){}
     mostrar(10); return;
   }
