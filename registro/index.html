@@ -202,10 +202,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <select id="telPais" name="telPais" aria-label="Código de país">
         <option value="+54 9">🇦🇷 +54</option><option value="+598">🇺🇾 +598</option><option value="+56">🇨🇱 +56</option><option value="+595">🇵🇾 +595</option><option value="+51">🇵🇪 +51</option><option value="+52">🇲🇽 +52</option><option value="+57">🇨🇴 +57</option><option value="+55">🇧🇷 +55</option><option value="+34">🇪🇸 +34</option><option value="+1">🇺🇸 +1</option><option value="otro">Otro</option>
       </select>
-      <input type="tel" id="tel" name="tel" inputmode="tel" autocomplete="tel-national" placeholder="11 1234 5678">
+      <input type="tel" id="tel" name="tel" inputmode="tel" autocomplete="tel-national" placeholder="11 2345 6789">
     </div>
-    <div class="ayuda" style="margin-top:6px" id="telAyuda">Código de área y número, sin el 0 ni el 15.</div>
-    <div class="msg">Revisá el número: código de área y número, sin el 0 ni el 15.</div></div>
+    <div class="ayuda" style="margin-top:6px" id="telAyuda">Código de área y número, sin el 0 ni el 15. Ej.: 11 2345 6789 · 351 234 5678</div>
+    <div class="msg">Revisá el número: tienen que ser 10 dígitos, con el código de área (11 en CABA y GBA) y sin el 0 ni el 15.</div></div>
   <div class="campo" data-req data-v="nac"><label class="t">Fecha de nacimiento</label>
     <div class="fila f3">
       <select id="nacDia" name="nacDia" aria-label="Día"><option value="">Día</option></select>
@@ -678,7 +678,7 @@ function actualizarCondicionales(){
   }
   const f = val('fuente');
   $('#campoRecomendo').classList.toggle('hidden', !/recomend/i.test(f||''));
-  $('#telAyuda').textContent = $('#telPais').value==='otro' ? 'Escribilo completo, empezando con + y el código de país.' : 'Código de área y número, sin el 0 ni el 15.';
+  const rt = TEL[$('#telPais').value]; $('#telAyuda').textContent = rt.ayuda; $('#tel').placeholder = rt.ej;
 }
 document.addEventListener('change', e => { actualizarCondicionales(); limpiarError(e.target); guardar(); });
 document.addEventListener('input', e => { limpiarError(e.target); guardar(); });
@@ -689,10 +689,49 @@ function val(n){ const el = document.querySelector(`[name="${n}"]:checked`); ret
 function vals(n){ return $$(`[name="${n}"]:checked`).map(e=>e.value); }
 const v = id => ($('#'+id).value||'').trim();
 const normAltura = s => s.replace(',', '.').replace(/\s|m$/gi,'');
+// Reglas de WhatsApp por país: dígitos del número nacional (sin código de país),
+// ejemplo que se muestra y mensaje de error. Evita números sin código de área,
+// con el 9 repetido, con 0 o 15, o con dígitos de más o de menos.
+const TEL = {
+  '+54 9': { rx:/^[1-3]\d{9}$/,  ej:'11 2345 6789', ayuda:'Código de área y número, sin el 0 ni el 15. Ej.: 11 2345 6789 · 351 234 5678', err:'Revisá el número: tienen que ser 10 dígitos, con el código de área (11 en CABA y GBA) y sin el 0 ni el 15.' },
+  '+598':  { rx:/^9\d{7}$/,      ej:'99 123 456',   ayuda:'Celular sin el 0 inicial. Ej.: 99 123 456', err:'Revisá el número: el celular uruguayo tiene 8 dígitos y empieza con 9 (sin el 0).' },
+  '+56':   { rx:/^9\d{8}$/,      ej:'9 1234 5678',  ayuda:'Celular de 9 dígitos. Ej.: 9 1234 5678', err:'Revisá el número: el celular chileno tiene 9 dígitos y empieza con 9.' },
+  '+595':  { rx:/^9\d{8}$/,      ej:'981 123 456',  ayuda:'Celular sin el 0 inicial. Ej.: 981 123 456', err:'Revisá el número: el celular paraguayo tiene 9 dígitos y empieza con 9 (sin el 0).' },
+  '+51':   { rx:/^9\d{8}$/,      ej:'912 345 678',  ayuda:'Celular de 9 dígitos. Ej.: 912 345 678', err:'Revisá el número: el celular peruano tiene 9 dígitos y empieza con 9.' },
+  '+52':   { rx:/^\d{10}$/,      ej:'55 1234 5678', ayuda:'Número de 10 dígitos. Ej.: 55 1234 5678', err:'Revisá el número: en México son 10 dígitos.' },
+  '+57':   { rx:/^3\d{9}$/,      ej:'301 234 5678', ayuda:'Celular de 10 dígitos. Ej.: 301 234 5678', err:'Revisá el número: el celular colombiano tiene 10 dígitos y empieza con 3.' },
+  '+55':   { rx:/^[1-9]{2}9\d{8}$/, ej:'11 91234 5678', ayuda:'DDD y número, 11 dígitos. Ej.: 11 91234 5678', err:'Revisá el número: en Brasil son 11 dígitos (DDD + 9 + número).' },
+  '+34':   { rx:/^[67]\d{8}$/,   ej:'612 345 678',  ayuda:'Móvil de 9 dígitos. Ej.: 612 345 678', err:'Revisá el número: el móvil español tiene 9 dígitos y empieza con 6 o 7.' },
+  '+1':    { rx:/^[2-9]\d{9}$/,  ej:'305 123 4567', ayuda:'Número de 10 dígitos. Ej.: 305 123 4567', err:'Revisá el número: en Estados Unidos son 10 dígitos.' },
+  'otro':  { rx:null, ej:'+44 7911 123456', ayuda:'Escribilo completo, empezando con + y el código de país.', err:'Revisá el número: empezá con + y el código de país.' }
+};
+// Limpia los errores más comunes antes de validar.
+function telNacional(p, crudo){
+  let d = (crudo||'').replace(/\D/g,'');
+  const cc = p.replace(/\D/g,'');
+  if (p === '+54 9'){
+    if (d.startsWith('549') && d.length >= 12) d = d.slice(3);      // pegó el número completo con +54 9
+    else if (d.startsWith('54') && d.length === 12) d = d.slice(2); // pegó +54 sin el 9
+    d = d.replace(/^0+/, '');                                        // 0 del código de área
+    if (d.length === 11 && d.startsWith('9')) d = d.slice(1);        // repitió el 9
+    if (d.length === 12){                                            // agregó el 15 después del código de área
+      for (const a of [2,3,4]) if (d.substr(a,2) === '15'){ d = d.slice(0,a) + d.slice(a+2); break; }
+    }
+    return d;
+  }
+  if (d.startsWith(cc) && d.length > cc.length + 6) d = d.slice(cc.length); // pegó el código de país
+  if (['+598','+595'].includes(p)) d = d.replace(/^0+/, '');
+  return d;
+}
 function telefono(){
-  const p = $('#telPais').value, n = v('tel').replace(/[^\d+ -]/g,'');
-  if (p === 'otro') return n;
-  return (p + ' ' + n.replace(/^0+/, '').replace(/^15/, '')).replace(/\s+/g,' ').trim();
+  const p = $('#telPais').value;
+  if (p === 'otro') return v('tel').replace(/[^\d+ -]/g,'').replace(/\s+/g,' ').trim();
+  return p + ' ' + telNacional(p, v('tel'));
+}
+function telValido(){
+  const p = $('#telPais').value;
+  if (p === 'otro') return RX.tel.test(telefono()) && !/^\+(54|598)/.test(telefono().replace(/[\s-]/g,''));
+  return TEL[p].rx.test(telNacional(p, v('tel')));
 }
 function edad(a,m,d){
   const dt = new Date(a, m-1, d); if (dt.getMonth() !== m-1) return null;
@@ -712,7 +751,7 @@ function validarPaso(p){
     if (req && grupo && !grupo.hasAttribute('data-multi') && !val(grupo.dataset.name)) bien = false;
     if (req && !grupo && !tipo && input && !input.value.trim()) bien = false;
     if (tipo === 'email') bien = RX.email.test(v('email'));
-    if (tipo === 'tel') bien = RX.tel.test(telefono());
+    if (tipo === 'tel'){ bien = telValido(); const r = TEL[$('#telPais').value]; c.querySelector('.msg').textContent = r.err; }
     if (tipo === 'nac'){
       const d=+v('nacDia'), m=+v('nacMes'), a=+v('nacAnio');
       if (!d||!m||!a){ bien=false; $('#nacMsg').textContent='Elegí día, mes y año.'; }
