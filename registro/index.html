@@ -650,6 +650,7 @@ document.querySelectorAll('[data-paso]').forEach(sec => {
 });
 document.querySelector('#pasos ol').innerHTML = SECCIONES.map(s => `<li>${STAR}<span>${s[0]}</span></li>`).join('');
 let paso = 0, fotos = [], mitad = false, guardT;
+let listo = false; // recién se guarda cuando terminó de recuperar el avance anterior
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 
 // ---------- construir opciones ----------
@@ -741,6 +742,7 @@ function edad(a,m,d){
 
 // ---------- validación por paso ----------
 function validarPaso(p){
+  actualizarCondicionales(); // por si el navegador repuso el país sin avisar
   let ok = true;
   const sec = document.querySelector(`[data-paso="${p}"]`);
   sec.querySelectorAll('.campo').forEach(c => {
@@ -776,9 +778,20 @@ function validarPaso(p){
   return ok;
 }
 
+// Repasa todos los pasos antes de enviar. Si falta algo, lleva a la persona a ese paso.
+function revisarTodo(){
+  for (let p=1; p<=8; p++) if (!validarPaso(p)){
+    mostrar(p); validarPaso(p);
+    avisar('Falta completar un dato. Revisalo y seguí.');
+    return false;
+  }
+  return true;
+}
+
 // ---------- navegación ----------
 function mostrar(p){
   paso = p;
+  actualizarCondicionales();
   $$('[data-paso]').forEach(s => s.classList.toggle('hidden', +s.dataset.paso !== p));
   const iAct = SECCIONES.findIndex(s => s[1].includes(p));
   $$('#pasos li').forEach((li,i) => { li.classList.toggle('hecho', iAct>-1 && i<iAct); li.classList.toggle('actual', i===iAct); });
@@ -796,6 +809,7 @@ function mostrar(p){
 $('#btnSig').onclick = async () => {
   if (paso>0 && !validarPaso(paso)) return;
   if (paso===0) tag('red_velo_web_inicio');
+  if (paso>=8 && !revisarTodo()) return;
   if (paso===8){
     cargando(true, 'Mandándote el código…');
     const ok = await pedirCodigo(); cargando(false);
@@ -973,6 +987,7 @@ function respuestasForm(){
 
 // ---------- guardar progreso en este dispositivo ----------
 function guardar(){
+  if (!listo || paso===10) return; // una vez enviado, no deja datos en el dispositivo
   try {
     const datos = { paso: paso===10?0:paso, campos:{} };
     $$('input,select,textarea').forEach(el => {
@@ -996,12 +1011,15 @@ function restaurar(){
     });
     actualizarCondicionales();
     if (d.campos.ciudad) $('#ciudad').value = d.campos.ciudad;
-    if (d.paso>0 && d.paso<9) mostrar(d.paso);
+    // Las fotos no se guardan en el dispositivo: si ya las había pasado, vuelve a ese paso para subirlas de nuevo.
+    if (d.paso>4){ mostrar(4); avisar('Recuperamos tu avance. Solo falta que vuelvas a subir tus fotos.'); }
+    else if (d.paso>0) mostrar(d.paso);
   } catch(e){}
 }
 function reiniciar(){ try{localStorage.removeItem('veloRegistro')}catch(e){} location.reload(); }
 
-pintarFotos(); actualizarCondicionales(); mostrar(0); restaurar();
+pintarFotos(); actualizarCondicionales(); mostrar(0); restaurar(); listo = true;
+window.addEventListener('pageshow', actualizarCondicionales);
 </script>
 <script src="/video/ayuda-registro.js" defer></script>
 </body>
