@@ -151,6 +151,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--violeta);box-shadow:0
 .resumen .r span:last-child{text-align:right;color:var(--tinta)}
 .link{background:none;border:0;color:var(--violeta);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:0}
 pre.json{background:#16162c;color:#e7e1f2;border-radius:12px;padding:14px;font-size:11.5px;overflow:auto;max-height:340px}
+.conf{position:fixed;inset:0;background:rgba(22,22,44,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:25}
+.conf .caja{background:var(--crema);border-radius:22px;padding:26px 22px 20px;width:100%;max-width:400px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.28);animation:in .2s ease}
+.conf h3{font-family:Magna,Georgia,serif;font-weight:400;font-size:24px;line-height:1.2;color:var(--tinta);margin:0 0 6px}
+.conf p{margin:0;font-size:14.5px;color:#5d5869}
+.conf .num{background:#fff;border:1.5px solid var(--borde);border-radius:14px;padding:16px 8px;margin:16px 0;font-size:23px;font-weight:700;color:var(--violeta);letter-spacing:.3px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.conf .priv{font-size:13px;margin-bottom:18px}
+.conf .btn{width:100%;display:block}
+.conf .btn+.btn{margin-top:10px}
+@media (max-width:360px){.conf .num{font-size:20px}}
 .fin{text-align:center;padding-top:30px}
 .fin svg{width:46px;height:58px}
 @media (max-width:420px){h1{font-size:30px}h2{font-size:25px}.f3{grid-template-columns:1fr 1.5fr 1.2fr}.seg span{padding:6px 7px;font-size:12px}}
@@ -375,6 +384,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 </main>
 
+<div class="conf hidden" id="confTel" role="dialog" aria-modal="true" aria-labelledby="confTelT" aria-describedby="confTelNum confTelP"><div class="caja">
+  <h3 id="confTelT">¿Este es tu WhatsApp?</h3>
+  <p>Te vamos a escribir a este número:</p>
+  <div class="num" id="confTelNum"></div>
+  <p class="priv" id="confTelP">Cuidamos tu privacidad: revisalo para asegurarnos de que solo vos recibas nuestros mensajes.</p>
+  <button class="btn prim" type="button" id="confTelSi">Sí, es correcto</button>
+  <button class="btn sec" type="button" id="confTelNo">Corregirlo</button>
+</div></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="enviando hidden" id="enviando"><svg viewBox="0 0 20 26"><path fill="#a9906f" d="M10 0 C10.7 8.6 12.6 11.9 20 13 C12.6 14.1 10.7 17.4 10 26 C9.3 17.4 7.4 14.1 0 13 C7.4 11.9 9.3 8.6 10 0Z"/></svg><span id="enviandoTxt">Enviando…</span></div>
 <div class="pie" id="pie"><div class="in">
@@ -735,6 +752,40 @@ function telValido(){
   if (p === 'otro') return RX.tel.test(telefono()) && !/^\+(54|598)/.test(telefono().replace(/[\s-]/g,''));
   return TEL[p].rx.test(telNacional(p, v('tel')));
 }
+// Muestra el número separado en bloques, para que un dígito mal escrito salte a la vista.
+const AREA3 = '220 221 223 230 236 237 249 260 261 263 264 266 280 291 294 297 298 299 336 341 342 343 345 348 351 353 358 362 364 370 376 379 380 381 383 385 387 388'.split(' ');
+const BLOQUES = { '+598':[2,3,3], '+56':[1,4,4], '+595':[3,3,3], '+51':[3,3,3], '+52':[2,4,4], '+57':[3,3,4], '+55':[2,5,4], '+34':[3,3,3], '+1':[3,3,4] };
+function telLindo(){
+  const p = $('#telPais').value;
+  if (p === 'otro') return telefono();
+  const d = telNacional(p, v('tel'));
+  if (p === '+54 9'){
+    const a = d.startsWith('11') ? 2 : AREA3.includes(d.slice(0,3)) ? 3 : 4;
+    return p + ' ' + d.slice(0,a) + ' ' + d.slice(a,-4) + '-' + d.slice(-4);
+  }
+  let i = 0; return p + ' ' + BLOQUES[p].map(n => d.slice(i, i += n)).join(' ');
+}
+// Pide confirmar el WhatsApp una sola vez por número. Devuelve true si la persona dice que está bien.
+let telConfirmado = '';
+function confirmarTel(){
+  if (telConfirmado === telefono()) return Promise.resolve(true);
+  const caja = $('#confTel'), si = $('#confTelSi'), no = $('#confTelNo');
+  $('#confTelNum').textContent = telLindo();
+  caja.classList.remove('hidden'); si.focus();
+  return new Promise(ok => {
+    const cerrar = r => {
+      caja.classList.add('hidden'); si.onclick = no.onclick = caja.onkeydown = null;
+      if (r){ telConfirmado = telefono(); tag('red_velo_web_tel_confirmado'); }
+      else { tag('red_velo_web_tel_corregir'); if (paso !== 1) mostrar(1); $('#tel').focus(); $('#tel').select(); }
+      ok(r);
+    };
+    si.onclick = () => cerrar(true); no.onclick = () => cerrar(false);
+    caja.onkeydown = e => {
+      if (e.key === 'Escape') cerrar(false);
+      if (e.key === 'Tab'){ e.preventDefault(); (document.activeElement === si ? no : si).focus(); }
+    };
+  });
+}
 function edad(a,m,d){
   const dt = new Date(a, m-1, d); if (dt.getMonth() !== m-1) return null;
   const h = new Date(); let e = h.getFullYear()-a; if (h.getMonth()+1<m || (h.getMonth()+1===m && h.getDate()<d)) e--; return e;
@@ -810,6 +861,7 @@ $('#btnSig').onclick = async () => {
   if (paso>0 && !validarPaso(paso)) return;
   if (paso===0) tag('red_velo_web_inicio');
   if (paso>=8 && !revisarTodo()) return;
+  if ((paso===1 || paso===8) && !(await confirmarTel())) return; // en el 8, para quien retoma un avance guardado
   if (paso===8){
     cargando(true, 'Mandándote el código…');
     const ok = await pedirCodigo(); cargando(false);
