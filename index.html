@@ -655,14 +655,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <form class="contact-form form-panel" name="solicitud-entrevista" id="contacto" novalidate>
-        <!-- Netlify Forms (respaldo si FormSubmit falla) -->
+        <!-- Netlify Forms (respaldo si falla el envío principal) -->
         <input type="hidden" name="form-name" value="solicitud-entrevista" />
         <input type="hidden" name="subject" data-remove-prefix value="Nueva solicitud de entrevista de Velo" />
-        <!-- Configuración FormSubmit -->
-        <input type="hidden" name="_subject" value="Nueva solicitud de entrevista de Velo" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_autoresponse" value="Gracias por tu interés en Velo. Recibimos tu solicitud y te contactamos en un plazo de 24 horas. Equipo Velo" />
         <!-- Honeypot anti-spam (debe quedar vacío) -->
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
 
@@ -875,22 +870,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       const campos = ['nombre', 'apellido', 'email', 'telefono', 'cargo-empresa', 'ciudad'];
 
-      // 1) Envío principal: FormSubmit (mail con formato de tabla)
-      const enviarFormSubmit = () => {
-        const data = Object.fromEntries(formData);
-        delete data['form-name'];
-        delete data['subject'];
-        return fetch('https://formsubmit.co/ajax/axel.abulafia@meetvelo.co', {
+      // 1) Envío principal: Apps Script de Velo (aviso con tabla para el equipo y respuesta automática)
+      const enviarVelo = () => {
+        const datos = {};
+        campos.forEach(c => { datos[c] = formData.get(c) || ''; });
+        const corte = new AbortController();
+        const reloj = setTimeout(() => corte.abort(), 20000);
+        return fetch('https://script.google.com/macros/s/AKfycbxZQJDwT9pv_Nb_etCvGAlaMUAuZl8K1lqY0c_0Ywz82Iktv1we9rKoplD-rut0kBHg/exec', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(data)
-        }).then(async res => {
-          let r = {};
-          try { r = await res.json(); } catch (_) {}
-          if (!res.ok || r.success === false || r.success === 'false') {
-            throw new Error(r.message || ('FormSubmit HTTP ' + res.status));
-          }
-        });
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ accion: 'contacto', web_hp: formData.get('_honey') || '', datos }),
+          signal: corte.signal
+        }).then(res => res.json()).then(r => {
+          if (!r.ok) throw new Error(r.error || 'error');
+        }).finally(() => clearTimeout(reloj));
       };
 
       // 2) Respaldo: Netlify Forms (aviso de Netlify por mail)
@@ -908,14 +901,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         });
       };
 
-      enviarFormSubmit()
+      enviarVelo()
       .catch(err => {
-        // Reintento único de FormSubmit antes de pasar al respaldo
-        console.warn('FormSubmit falló, reintentando:', err);
-        return new Promise(r => setTimeout(r, 1500)).then(enviarFormSubmit);
-      })
-      .catch(err => {
-        console.warn('FormSubmit falló, envío por Netlify:', err);
+        console.warn('Falló el envío principal, va por Netlify:', err);
         return enviarNetlify();
       })
       .then(() => {
